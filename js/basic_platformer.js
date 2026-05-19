@@ -21,8 +21,8 @@ var player;
 	
 	platform1 = new GameObject();
 		platform1.width = 575;
-		platform1.x = platform0.x;
-		platform1.y = platform0.y - 200;
+		platform1.x = platform0.x + 300;
+		platform1.y = platform0.y - 100;
 		platform1.color = "#66ff33";
 		
 	
@@ -100,7 +100,24 @@ function animate()
 		player.y++;
 		player.vy = 0;
 	}
-	
+	while(platform1.hitTestPoint(player.bottom()) && player.vy >=0)
+	{
+    	player.y--;
+    	player.vy = 0;
+    	player.canJump = true;
+	}
+
+while(platform1.hitTestPoint(player.left()) && player.vx <=0)
+	{
+    	player.x++;
+ 		player.vx = 0;
+	}
+
+while(platform1.hitTestPoint(player.right()) && player.vx >=0)
+	{
+    	player.x--;
+    	player.vx = 0;
+	}
 	
 
 
